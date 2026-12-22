@@ -42,3 +42,36 @@ Local softmax + top-p JSON validity matrix (`temp`/`top_p` are ignored on Gemini
 | naive | unanswerable | hallucinated_citation | Service B offers a 99.9% SLA with 10% credit [doc:D99]. |
 | strict | answerable | grounded_answer | Service A supports up to 100 requests per minute [doc:D1]. |
 | strict | unanswerable | correct_refusal | Insufficient information in the provided documents to answer |
+
+---
+
+## Part 2 — Prompt Engineering
+
+Uses `client.interactions.create(..., store=False)` with `system_instruction` and `thinking_level="minimal"`.
+
+### Offline (0 API calls)
+
+```bash
+python part02_prompt_engineering/01_roles_and_instructions/run.py
+python part02_prompt_engineering/02_few_shot_eval/run.py
+python part02_prompt_engineering/03_delimiters_and_edge_cases/run.py
+```
+
+### Live (Free-tier guarded)
+
+```bash
+python part02_prompt_engineering/01_roles_and_instructions/run.py --live   # max 2 calls
+python part02_prompt_engineering/02_few_shot_eval/run.py --live             # max 9 calls
+python part02_prompt_engineering/03_delimiters_and_edge_cases/run.py --live  # max 8 calls
+```
+
+### Part 2 Output Tables
+
+#### Lab 2.1 — Roles & Instructions Rubric Compliance
+_Paste Markdown output from `01_roles_and_instructions/run.py` here._
+
+#### Lab 2.2 — Few-Shot Eval & Prompt-Token Delta
+_Paste Markdown output from `02_few_shot_eval/run.py` here._
+
+#### Lab 2.3 — Delimiters & Edge-Case Resilience
+_Paste Markdown output from `03_delimiters_and_edge_cases/run.py` here._
