@@ -75,3 +75,37 @@ _Paste Markdown output from `02_few_shot_eval/run.py` here._
 
 #### Lab 2.3 — Delimiters & Edge-Case Resilience
 _Paste Markdown output from `03_delimiters_and_edge_cases/run.py` here._
+
+---
+
+## Part 3 — Calling LLM APIs
+
+Uses `client.interactions.create(...)` with `.steps` (no legacy `.outputs` or `generate_content()`) and `thinking_level="minimal"`.
+Dec 2026 `gemini-3.5-flash-lite` pricing used in Lab 3.3: `$0.30 / 1M` input tokens, `$0.03 / 1M` cached input tokens, `$2.50 / 1M` output tokens (thinking tokens billed at the output rate).
+
+### Offline (0 API calls)
+
+```bash
+python part03_calling_llm_apis/01_api_anatomy/run.py
+python part03_calling_llm_apis/02_streaming_vs_sync/run.py
+python part03_calling_llm_apis/03_resilience_and_costs/run.py
+```
+
+### Live (Free-tier guarded)
+
+```bash
+python part03_calling_llm_apis/01_api_anatomy/run.py --live          # max 3 calls
+python part03_calling_llm_apis/02_streaming_vs_sync/run.py --live    # max 2 calls
+python part03_calling_llm_apis/03_resilience_and_costs/run.py --live # max 1 call
+```
+
+### Part 3 Output Tables
+
+#### Lab 3.1 — Interactions API Anatomy & Chaining
+_Paste Markdown output from `01_api_anatomy/run.py` here._
+
+#### Lab 3.2 — Streaming TTFT vs Blocking Latency
+_Paste Markdown output from `02_streaming_vs_sync/run.py` here._
+
+#### Lab 3.3 — Retry Backoff & Cost Breakdown
+_Paste Markdown output from `03_resilience_and_costs/run.py` here._
