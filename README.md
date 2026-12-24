@@ -109,3 +109,36 @@ _Paste Markdown output from `02_streaming_vs_sync/run.py` here._
 
 #### Lab 3.3 — Retry Backoff & Cost Breakdown
 _Paste Markdown output from `03_resilience_and_costs/run.py` here._
+
+---
+
+## Part 4 — Structured JSON Outputs
+
+Uses `client.interactions.create(..., store=False)` with `thinking_level="minimal"`, `.steps`, and Pydantic v2 validation.
+
+### Offline (0 API calls)
+
+```bash
+python part04_structured_json/01_json_mode_vs_schema/run.py
+python part04_structured_json/02_schemas_and_enums/run.py
+python part04_structured_json/03_app_side_validation/run.py
+```
+
+### Live (Free-tier guarded)
+
+```bash
+python part04_structured_json/01_json_mode_vs_schema/run.py --live  # max 9 calls
+python part04_structured_json/02_schemas_and_enums/run.py --live    # max 2 calls
+python part04_structured_json/03_app_side_validation/run.py --live  # max 3 calls
+```
+
+### Part 4 Output Tables
+
+#### Lab 4.1 — JSON Mode vs Strict Schema Conformance
+_Paste Markdown output from `01_json_mode_vs_schema/run.py` here._
+
+#### Lab 4.2 — Schema Complexity & Constraint Sanitization
+_Paste Markdown output from `02_schemas_and_enums/run.py` here._
+
+#### Lab 4.3 — App-Side Validation & Repair Loop
+_Paste Markdown output from `03_app_side_validation/run.py` here._
