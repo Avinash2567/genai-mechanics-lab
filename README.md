@@ -142,3 +142,39 @@ _Paste Markdown output from `02_schemas_and_enums/run.py` here._
 
 #### Lab 4.3 — App-Side Validation & Repair Loop
 _Paste Markdown output from `03_app_side_validation/run.py` here._
+
+---
+
+## Part 5 — RAG: Connecting LLMs to Your Own Data
+
+Pure Python stdlib vector search + chunking + grounded citation verification.
+`--live` embeddings use `GEMINI_EMBED_MODEL` (default `gemini-embedding-001`) via `client.models.embed_content(...)` and `client.interactions.create(..., store=False)` with `thinking_level="minimal"`.
+
+> **Warning:** Never mix vectors from incompatible embedding models or dimensions (e.g. `gemini-embedding-001` vs `gemini-embedding-2`) in the same index—`EmbeddingIndex` rejects model and dimension mismatches.
+
+### Offline (0 API calls)
+
+```bash
+python part05_rag/01_embeddings_search/run.py
+python part05_rag/02_chunking_and_vectordb/run.py
+python part05_rag/03_rag_with_citations/run.py
+```
+
+### Live (Free-tier guarded)
+
+```bash
+python part05_rag/01_embeddings_search/run.py --live      # max 9 calls
+python part05_rag/02_chunking_and_vectordb/run.py --live  # max 15 calls
+python part05_rag/03_rag_with_citations/run.py --live     # max 12 calls
+```
+
+### Part 5 Output Tables
+
+#### Lab 5.1 — Embeddings & Cosine Similarity Search
+_Paste Markdown output from `01_embeddings_search/run.py` here._
+
+#### Lab 5.2 — Chunking Strategies & Recall@k
+_Paste Markdown output from `02_chunking_and_vectordb/run.py` here._
+
+#### Lab 5.3 — Grounded RAG with Citation Verification
+_Paste Markdown output from `03_rag_with_citations/run.py` here._
