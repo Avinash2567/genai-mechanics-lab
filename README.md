@@ -178,3 +178,31 @@ _Paste Markdown output from `02_chunking_and_vectordb/run.py` here._
 
 #### Lab 5.3 — Grounded RAG with Citation Verification
 _Paste Markdown output from `03_rag_with_citations/run.py` here._
+
+---
+
+## Part 6 — Stage 1 Milestone App: Grounded Q&A CLI + Eval Harness
+
+Combines Parts 1–5 into a single end-to-end pipeline:
+
+`load_docs` → `chunk_token_aware` (Part 5) → `EmbeddingIndex` (Part 5) → `bookend_reorder` & token-budget packing (Part 1/5) → `wrap_delimited` + `escape_delimiters` (Part 2) → `retry_with_backoff` + `client.interactions.create(..., store=False)` with `thinking_level="minimal"` (Part 3/4) → `validate_and_repair` against `GroundedAnswer` (Part 4/5) → `verify_citations` + `estimate_cost_usd` (Part 1/3/5).
+
+### CLI Usage (Offline by default, 0 API calls)
+
+```bash
+python part06_milestone_app/app.py --query "What is the free-tier API rate limit?" --format text
+python part06_milestone_app/app.py --query "What is the database backup retention?" --format json
+python part06_milestone_app/eval_run.py
+```
+
+### Live (Free-tier guarded)
+
+```bash
+python part06_milestone_app/app.py --query "What is the free-tier API rate limit?" --live  # max 8 calls
+python part06_milestone_app/eval_run.py --live                                               # max 8 calls
+```
+
+### Part 6 Output Table
+
+#### Lab 6 — Milestone Eval Scorecard
+_Paste Markdown output from `part06_milestone_app/eval_run.py` here._
